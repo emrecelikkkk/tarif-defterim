@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Tarif defterim</title>
+<meta name="claude:search" content="Türkçe, fotoğraflı tarif kitabı: çorba, meze, salata, ara sıcak, ana yemek, pilav, hamur işi, kahvaltı, tatlı ve içecek; Türk mutfağı ve dünya mutfakları. Evdeki malzemeler seçilir, ne pişirilebileceği görülür; sofra menüsü kurulur, alışveriş listesi tutulur. Patlıcan moru ve limon sarısı görünüm. Yemek tarifleri, dolapta ne var, recipe book, pantry cooking app.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#3a1530">
+<meta name="apple-mobile-web-app-title" content="Tariflerim">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header id="top"><div class="w"><b>Tarif defterim</b><nav id="nav">
+<a href="#tarifler">Tarifler</a><a href="#dolabim">Dolabım</a><a href="#sofra">Sofra</a><a href="#liste">Liste<i id="nl"></i></a><a href="#favoriler">Favoriler</a></nav></div></header>
+
+<main id="v-tarifler">
+ <section id="hero"><div class="g"><div class="t">
+  <h1>Bugün ne pişirsek?</h1><p id="hs"></p>
+  <input id="q" type="search" placeholder="Yemek, malzeme veya mutfak ara" aria-label="Tarif ara">
+  <div class="row"><a class="b" href="#dolabim" style="text-decoration:none">Evdekilerle ne yapılır?</a><button class="b2" id="rnd">Rastgele tarif</button></div>
+ </div><a class="p" id="day"></a></div></section>
+ <div class="w"><div class="cats" id="cats"></div>
+ <div class="fl"><select id="fm" aria-label="Mutfak"></select>
+ <select id="ft" aria-label="Süre"><option value="">Her süre</option><option value="15">15 dakikaya kadar</option><option value="30">30 dakikaya kadar</option><option value="60">1 saate kadar</option></select>
+ <select id="fv" aria-label="Beslenme"><option value="">Etli ve etsiz</option><option value="v">Yalnız etsiz</option></select>
+ <select id="fs" aria-label="Sıralama"><option value="">Kitap sırası</option><option value="dk">En hızlı önce</option><option value="z">En kolay önce</option><option value="ad">A'dan Z'ye</option></select></div>
+ <p class="soft" id="cnt" aria-live="polite" style="margin-bottom:14px"></p><div class="grid" id="grid"></div></div>
+</main>
+
+<main id="v-dolabim" class="w page" hidden><h1>Dolabında ne var?</h1>
+ <p class="soft">Evdeki malzemeleri seç; tarifler eksiği en az olandan başlayarak sıralanır. Tuz, yağ, su ve kuru baharat evde var sayılır.</p>
+ <div class="pan"><aside><input id="pq" type="search" placeholder="Malzeme ara" aria-label="Malzeme ara">
+  <div class="row" style="margin:12px 0"><b id="pc"></b><button class="b2" id="pbas">Temelleri ekle</button><button class="b2" id="pclr">Boşalt</button></div><div id="pg"></div></aside>
+ <div><section class="ai" id="ai" hidden><h2>Claude'dan yeni tarif iste</h2><p>Dolabındaki malzemelere göre kitapta olmayan bir tarif yazar. Beğenirsen favorilerine kaydedilir.</p>
+  <div class="row"><input id="wish" placeholder="İsteğin varsa yaz: hafif, çocuklar için, fırında…" aria-label="Özel istek"><button class="b" id="aib">Tarif yaz</button></div><p id="ais" aria-live="polite" hidden></p></section>
+  <div class="cats" id="pcats" style="padding-top:0"></div><div id="pr"></div></div></div>
+</main>
+
+<main id="v-sofra" class="w page" hidden><h1>Sofra kur</h1><p class="soft">Çorbadan tatlıya tam bir menü. Beğenmediğin yemeği tek başına değiştir, hazır olunca bütün malzemeyi listeye aktar.</p>
+ <div class="fl"><select id="sm" aria-label="Mutfak"></select><select id="sk" aria-label="Kişi sayısı"></select><select id="sv" aria-label="Beslenme"><option value="">Etli ve etsiz</option><option value="v">Yalnız etsiz</option></select><button class="b" id="snew">Yeni menü kur</button></div>
+ <div class="sf" id="sf"></div><button class="b" id="sadd">Tüm malzemeyi listeye ekle</button>
+</main>
+
+<main id="v-liste" class="w page" hidden><h1>Alışveriş listesi</h1><p class="soft">Reyonlara göre gruplanır. Aldıklarını işaretle, sonra tek dokunuşla dolabına aktar.</p>
+ <form class="row" id="lf" style="margin-bottom:16px"><input id="la" placeholder="Listeye ekle: deterjan, 2 ekmek…" aria-label="Listeye ekle" style="flex:1 1 220px;width:auto"><button class="b">Ekle</button></form>
+ <div class="row" id="lb" style="margin-bottom:20px"><button class="b2" id="lmove">Alınanları dolaba aktar</button><button class="b2" id="lcopy">Listeyi kopyala</button><button class="b2" id="lclr">Hepsini sil</button></div>
+ <div class="two" id="ll"></div>
+</main>
+
+<main id="v-favoriler" class="w page" hidden><h1>Favoriler</h1><p class="soft">Kalbe dokunduğun ve Claude'a yazdırdığın tarifler burada durur.</p><div class="grid" id="fg"></div></main>
+<main id="v-tarif" hidden></main>
+
+<footer><div class="w"><p>Fotoğraflar Wikimedia Commons'tan; çekenin adı ve lisansı her tarifin sayfasında yazar. Su bardağı 200 ml, yemek kaşığı 15 ml, tatlı kaşığı 5 ml kabul edildi. Süreler ocağa ve fırına göre değişir.</p></div></footer>
+<div id="cook" hidden role="dialog" aria-modal="true" aria-label="Pişirme ekranı"></div><div id="tray" aria-live="polite"></div><div id="toast" role="status" hidden></div>
+<script src="data.js"></script><script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
