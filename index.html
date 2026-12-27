@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <title>Tarif defterim</title>
-<meta name="claude:search" content="Türkçe, fotoğraflı tarif kitabı: çorba, meze, salata, ara sıcak, ana yemek, pilav, hamur işi, kahvaltı, tatlı ve içecek; Türk mutfağı ve dünya mutfakları. Evdeki malzemeler seçilir, ne pişirilebileceği görülür; sofra menüsü kurulur, alışveriş listesi tutulur. Patlıcan moru ve limon sarısı görünüm. Yemek tarifleri, dolapta ne var, recipe book, pantry cooking app.">
+<meta name="claude:search" content="Türkçe, fotoğraflı tarif kitabı: çorba, meze, salata, ara sıcak, ana yemek, pilav, hamur işi, kahvaltı, tatlı ve içecek; Türk mutfağı, unutulan yöresel ve Osmanlı yemekleri, dünya mutfakları. Evdeki malzemeler seçilir, ne pişirilebileceği görülür; sofra menüsü kurulur, alışveriş listesi tutulur. Patlıcan moru ve limon sarısı görünüm. Yemek tarifleri, dolapta ne var, recipe book, pantry cooking app.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#3a1530">
 <meta name="apple-mobile-web-app-title" content="Tariflerim">
@@ -18,9 +18,10 @@
  <section id="hero"><div class="g"><div class="t">
   <h1>Bugün ne pişirsek?</h1><p id="hs"></p>
   <input id="q" type="search" placeholder="Yemek, malzeme veya mutfak ara" aria-label="Tarif ara">
-  <div class="row"><a class="b" href="#dolabim" style="text-decoration:none">Evdekilerle ne yapılır?</a><button class="b2" id="rnd">Rastgele tarif</button></div>
+  <div class="row"><a class="b" href="#dolabim" style="text-decoration:none">Evdekilerle ne yapılır?</a><a class="b2" href="#unutulan">Unutulan lezzetler</a><button class="b2" id="rnd">Rastgele tarif</button></div>
  </div><a class="p" id="day"></a></div></section>
  <div class="w"><div class="cats" id="cats"></div>
+ <section id="unb" hidden><h2>Unutulmaya yüz tutan lezzetler</h2><p>Yalnız Türk mutfağından: köy sofraları, bayram yemekleri ve Osmanlı saray mutfağı. Her tarifte yöresi yazar.</p></section>
  <div class="fl"><select id="fm" aria-label="Mutfak"></select>
  <select id="ft" aria-label="Süre"><option value="">Her süre</option><option value="15">15 dakikaya kadar</option><option value="30">30 dakikaya kadar</option><option value="60">1 saate kadar</option></select>
  <select id="fv" aria-label="Beslenme"><option value="">Etli ve etsiz</option><option value="v">Yalnız etsiz</option></select>

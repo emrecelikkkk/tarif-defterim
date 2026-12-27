@@ -39,26 +39,26 @@ const kesir=n=>{if(n>=20)return String(Math.round(n));let t=Math.floor(n),f=n-t;
 const mik=(m,o)=>[m.a!=null?kesir(m.a*o):'',m.p].filter(Boolean).join(' ');
 const foto=(r,l=1)=>r.f?`<img src="img/${esc(r.id)}.jpg" alt="${esc(r.ad)}"${l?' loading="lazy"':''}>`:`<div class="no">${esc(r.ad)}</div>`;
 const kalp=r=>`<button class="fav${val('fav',r.id)?' on':''}" data-fav="${esc(r.id)}" aria-pressed="${!!val('fav',r.id)}" aria-label="${esc(r.ad)} favori"><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-9-10a4.900 4.900 0 0 1 9-3 4.900 4.900 0 0 1 9 3c-1 5-9 10-9 10z"/></svg></button>`;
-const kart=(r,alt='')=>`<article class="c"><a href="#t-${esc(r.id)}"><div class="im">${foto(r)}</div><h3>${esc(r.ad)}</h3><p>${esc(r.mut)}, ${sure(r.dk)}, ${(ZOR[r.z]||'').toLocaleLowerCase('tr')}</p>${alt}</a>${kalp(r)}</article>`;
+const kart=(r,alt='')=>`<article class="c"><a href="#t-${esc(r.id)}"><div class="im">${foto(r)}</div><h3>${esc(r.ad)}</h3><p>${esc(r.un||r.mut)}, ${sure(r.dk)}, ${(ZOR[r.z]||'').toLocaleLowerCase('tr')}</p>${alt}</a>${kalp(r)}</article>`;
 function haber(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(haber.t);haber.t=setTimeout(()=>e.hidden=true,2600)}
 
 /* Tarifler */
-let kat='';const mutfaklar=[...new Set(T.map(r=>r.mut))].sort((a,b)=>a==='Türk'?-1:b==='Türk'?1:a.localeCompare(b,'tr'));
+const UN='~';let kat='';const mutfaklar=[...new Set(T.map(r=>r.mut))].sort((a,b)=>a==='Türk'?-1:b==='Türk'?1:a.localeCompare(b,'tr'));
 const say=(f)=>T.filter(f).length;
 const mops=()=>'<option value="">Tüm mutfaklar</option>'+mutfaklar.map(m=>`<option value="${m}">${m} (${say(r=>r.mut===m)})</option>`).join('');
 $('fm').innerHTML=mops();
 $('hs').textContent=`${T.length} tarif, ${mutfaklar.length} mutfak. Çorbadan tatlıya, malzemesi ve adımlarıyla.`;
 {const d=new Date(),ana=T.filter(r=>r.f&&r.kat==='Ana yemek'),r=ana[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%ana.length]||T[0];
 $('day').href='#t-'+r.id;$('day').innerHTML=foto(r,0)+`<span>Günün tarifi: ${esc(r.ad)}</span>`}
-const ara=r=>r._a??=norm([r.ad,r.mut,r.kat,...r.m.map(m=>m.n+' '+(m.k||''))].join(' '));
+const ara=r=>r._a??=norm([r.ad,r.mut,r.kat,r.un||'',...r.m.map(m=>m.n+' '+(m.k||''))].join(' '));
 function tarifler(){
- $('cats').innerHTML=['',...KAT].map(k=>`<button data-kat="${k}" class="${k===kat?'on':''}" aria-pressed="${k===kat}">${k||'Hepsi'}</button>`).join('');
- const q=norm($('q').value).split(/\s+/).filter(Boolean),m=$('fm').value,t=+$('ft').value,v=$('fv').value,s=$('fs').value;
- let l=hepsi().filter(r=>(!kat||r.kat===kat)&&(!m||r.mut===m)&&(!t||r.dk<=t)&&(!v||etsiz(r))&&q.every(w=>ara(r).includes(w)));
+ $('cats').innerHTML=['',UN,...KAT].map(k=>`<button data-kat="${k}" class="${k===kat?'on':''}" aria-pressed="${k===kat}">${k===UN?'Unutulan lezzetler':k||'Hepsi'}</button>`).join('');$('unb').hidden=kat!==UN;$('fm').hidden=kat===UN;
+ const q=norm($('q').value).split(/\s+/).filter(Boolean),m=kat===UN?'':$('fm').value,t=+$('ft').value,v=$('fv').value,s=$('fs').value;
+ let l=hepsi().filter(r=>(!kat||(kat===UN?r.un:r.kat===kat))&&(!m||r.mut===m)&&(!t||r.dk<=t)&&(!v||etsiz(r))&&q.every(w=>ara(r).includes(w)));
  if(s)l=[...l].sort((a,b)=>s==='ad'?a.ad.localeCompare(b.ad,'tr'):a[s]-b[s]||a.dk-b.dk);
  else if(q.length)l=[...l].sort((a,b)=>norm(b.ad).includes(q[0])-norm(a.ad).includes(q[0]));
  $('cnt').textContent=l.length?l.length+' tarif':'Bu süzgeçlere uyan tarif yok. Birini kaldırmayı dene.';$('grid').innerHTML=l.map(r=>kart(r)).join('')}
-$('cats').onclick=e=>{const b=e.target.closest('button');if(b){kat=b.dataset.kat;tarifler()}};
+$('cats').onclick=e=>{const b=e.target.closest('button');if(b){kat=b.dataset.kat;if(location.hash==='#unutulan')history.replaceState(null,'','#tarifler');tarifler()}};
 $('q').oninput=()=>{tarifler()};$('q').onkeydown=e=>{if(e.key==='Enter')$('cats').scrollIntoView({block:'start'})};
 for(const i of['fm','ft','fv','fs'])$(i).onchange=tarifler;
 $('rnd').onclick=()=>location.hash='t-'+T[Math.random()*T.length|0].id;
@@ -105,7 +105,7 @@ const adim=t=>esc(t).replace(/(\d+) (dk|dakika|saniye|saat)(?![a-zçğıöşü])
 function tarif(r){if(acikId!==r.id){acikId=r.id;kisi=r.ki}
  const o=kisi/r.ki,e=eslesme(r),dolu=keys('dolap').length;
  $('v-tarif').innerHTML=`<div class="dh"><div class="im">${foto(r,0)}</div><div class="t"><div><a href="#${geri}" style="color:#ecd9e4">Geri dön</a></div><h1>${esc(r.ad)}</h1>
- <div class="fx"><span><b>${sure(r.dk)}</b>süre</span><span><b>${ZOR[r.z]}</b>zorluk</span><span><b>${esc(r.mut)}</b>${esc(r.kat)}</span></div>
+ <div class="fx"><span><b>${sure(r.dk)}</b>süre</span><span><b>${ZOR[r.z]}</b>zorluk</span><span><b>${esc(r.un||r.mut)}</b>${esc(r.kat)}</span></div>
  <div class="row"><button class="b" data-pisir>Pişirmeye başla</button><button class="b2" data-fav="${esc(r.id)}">${val('fav',r.id)?'Favorilerden çıkar':'Favorilere ekle'}</button></div>
  ${r.f?`<p class="cr">Fotoğraf: ${esc(r.f.a||'Wikimedia Commons')}, ${esc(r.f.l)}, <a href="${esc(r.f.p)}">kaynak</a></p>`:''}${r.claude?'<p class="cr">Bu tarifi Claude yazdı, mutfakta denenmedi.</p>':''}</div></div>
  <div class="w db"><section><h2>Malzemeler</h2><div class="st"><button data-ki="-1" aria-label="Azalt">−</button><b>${kisi} kişilik</b><button data-ki="1" aria-label="Artır">+</button></div>
@@ -142,10 +142,10 @@ setInterval(()=>zam.length&&tik(),500);
 
 /* Sofra */
 const SIRA=['Çorba','Meze','Salata','Ara sıcak','Ana yemek','Pilav ve makarna','Tatlı','İçecek'];let sofra={};
-$('sm').innerHTML=mops();$('sk').innerHTML=[2,3,4,5,6,8,10,12].map(n=>`<option value="${n}"${n===4?' selected':''}>${n} kişi</option>`).join('');
-function sec(k){const m=$('sm').value,v=$('sv').value,uy=T.filter(r=>r.kat===k&&(!v||etsiz(r)));let l=m?uy.filter(r=>r.mut===m):uy;if(!l.length)l=uy;const b=l.filter(r=>r.id!==sofra[k]);l=b.length?b:l;return l[Math.random()*l.length|0]?.id}
+$('sm').innerHTML=mops().replace('</option>','</option><option value="~">Unutulan lezzetler</option>');$('sk').innerHTML=[2,3,4,5,6,8,10,12].map(n=>`<option value="${n}"${n===4?' selected':''}>${n} kişi</option>`).join('');
+function sec(k){const m=$('sm').value,v=$('sv').value,uy=T.filter(r=>r.kat===k&&(!v||etsiz(r)));let l=m===UN?uy.filter(r=>r.un):m?uy.filter(r=>r.mut===m):uy;if(!l.length&&m===UN)l=uy.filter(r=>r.mut==='Türk');if(!l.length)l=uy;const b=l.filter(r=>r.id!==sofra[k]);l=b.length?b:l;return l[Math.random()*l.length|0]?.id}
 function kurSofra(){for(const k of SIRA)sofra[k]=sec(k);sofraCiz()}
-function sofraCiz(){const m=$('sm').value;$('sf').innerHTML=SIRA.map(k=>{const r=bul(sofra[k]);return r?`<div>${r.f?foto(r):`<span class="bos"></span>`}<span class="soft">${k}</span><div><a href="#t-${r.id}">${esc(r.ad)}</a><p class="soft">${esc(r.mut)}, ${sure(r.dk)}${m&&r.mut!==m?`. ${m} mutfağında bu bölümde tarif yok, yakın bir seçim.`:''}</p></div><button class="b2" data-deg="${k}">Değiştir</button></div>`:''}).join('')}
+function sofraCiz(){const m=$('sm').value;$('sf').innerHTML=SIRA.map(k=>{const r=bul(sofra[k]);return r?`<div>${r.f?foto(r):`<span class="bos"></span>`}<span class="soft">${k}</span><div><a href="#t-${r.id}">${esc(r.ad)}</a><p class="soft">${esc(r.un||r.mut)}, ${sure(r.dk)}${m===UN?(r.un?'':'. Bu bölümde unutulan tarif yok, Türk mutfağından seçildi.'):m&&r.mut!==m?`. ${m} mutfağında bu bölümde tarif yok, yakın bir seçim.`:''}</p></div><button class="b2" data-deg="${k}">Değiştir</button></div>`:''}).join('')}
 $('sf').onclick=e=>{const k=e.target.closest('[data-deg]')?.dataset.deg;if(k){sofra[k]=sec(k);sofraCiz();$('sf').querySelector(`[data-deg="${k}"]`)?.focus()}};
 $('snew').onclick=kurSofra;$('sm').onchange=$('sv').onchange=kurSofra;
 $('sadd').onclick=()=>{let n=0;for(const k of SIRA){const r=bul(sofra[k]);if(r)n+=ekle(r,$('sk').value/r.ki,false)}rozet();haber(n?'Eksik malzemeler listeye eklendi':'Hepsi dolabında var')};
@@ -167,11 +167,11 @@ function favoriler(){const l=keys('fav').map(bul).filter(Boolean);$('fg').innerH
 const V={tarifler,dolabim:dolap,sofra:()=>{if(!sofra['Çorba'])kurSofra();else sofraCiz()},liste,favoriler};let simdi='';
 function ciz(){if(simdi==='tarif'){if(document.activeElement?.id!=='nt'){const r=bul(acikId);if(r)tarif(r)}}else V[simdi]?.();rozet()}
 const kay={};
-function git(){const h=location.hash.slice(1),r=h.startsWith('t-')&&bul(h.slice(2)),y=r?'tarif':V[h]?h:'tarifler';
+function git(){const h=location.hash.slice(1);if(h==='unutulan')kat=UN;const r=h.startsWith('t-')&&bul(h.slice(2)),y=r?'tarif':V[h]?h:'tarifler';
  if(!$('cook').hidden)kapat();if(simdi)kay[simdi]=scrollY;if(simdi&&simdi!=='tarif')geri=simdi;
  const once=simdi;simdi=y;for(const v of[...Object.keys(V),'tarif'])$('v-'+v).hidden=v!==y;
  document.querySelectorAll('nav a').forEach(a=>{const on=a.hash==='#'+(r?geri:y);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
- if(r)tarif(r);else V[y]();rozet();if(once)scrollTo(0,once==='tarif'&&!r?kay[y]||0:0)}
+ if(r)tarif(r);else V[y]();rozet();if(h==='unutulan')$('cats').scrollIntoView();else if(once)scrollTo(0,once==='tarif'&&!r?kay[y]||0:0)}
 addEventListener('hashchange',git);git();
 /* Kurulabilir uygulama: yalnız kendi adresinde açılınca, Claude içinde değil */
 if('serviceWorker'in navigator&&!window.claude&&self===top)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage({foto:T.filter(x=>x.f).map(x=>'img/'+x.id+'.jpg')})).catch(()=>{});

@@ -1,6 +1,6 @@
 # Tarif defterim
 
-150 fotoğraflı tarif, 29 mutfak. Dolaptaki malzemeye göre öneri, sofra kurma, alışveriş listesi, adım adım pişirme. Kurulabilir ve internetsiz çalışır; derleme adımı yoktur.
+193 tarif, 29 mutfak ve yalnız Türk mutfağından 43 unutulan lezzet. Dolaptaki malzemeye göre öneri, sofra kurma, alışveriş listesi, adım adım pişirme. Kurulabilir ve internetsiz çalışır; derleme adımı yoktur.
 
 - `data.js` tarifler ve fotoğraf künyeleri, `app.js` uygulama, `style.css` görünüm, `sw.js` internetsiz kullanım
 - Kayıtlar (dolap, favori, liste, not) yalnız kullanılan cihazın tarayıcısında durur.
